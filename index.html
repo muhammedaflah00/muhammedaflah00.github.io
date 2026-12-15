@@ -817,5 +817,16 @@ html.motion .hero .art img{transition:transform .6s cubic-bezier(.2,.7,0,1)}
   const m = location.hash.match(/^#project-(\w+)/); if (m) setTimeout(() => open(m[1]), 300);
 }
 </script>
+<!-- visitor counter (GoatCounter): stats at https://muhammedaflah.goatcounter.com -->
+<script>
+{
+  // also count each project page that is opened, as an event
+  document.addEventListener('click', e => {
+    const o = e.target.closest && e.target.closest('[data-open]');
+    if (o && window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'project-' + o.dataset.open, title: 'Opened project: ' + o.dataset.open, event: true });
+  }, true);
+}
+</script>
+<script data-goatcounter="https://muhammedaflah.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
