@@ -987,8 +987,8 @@ figure.cover video{width:100%;height:100%;object-fit:cover;display:block}
   const pl = document.getElementById('plist'), grid = document.getElementById('plistGrid');
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   grid.innerHTML = Object.keys(PROJECTS).map(id => {
-    const P = PROJECTS[id], f = Object.fromEntries(P.facts), loc = f['Location'] || '';
-    return `<a class="ptile" href="#project-${id}" data-open="${id}"><figure><img src="${P.hero}" alt="" loading="lazy"></figure><h3>${esc(P.title)}</h3><dl><div><dt>Location</dt><dd>${esc(loc)}</dd></div><div><dt>Category</dt><dd>${esc(P.kind)}</dd></div></dl></a>`;
+    const P = PROJECTS[id], f = Object.fromEntries(P.facts), loc = f['Location'] || '', area = f['Built-up area'] || f['Area'] || '';
+    return `<a class="ptile" href="#project-${id}" data-open="${id}"><figure><img src="${P.hero}" alt="" loading="lazy"></figure><h3>${esc(P.title)}</h3><dl><div><dt>Location</dt><dd>${esc(loc)}</dd></div><div><dt>Category</dt><dd>${esc(P.kind)}</dd></div>${area ? `<div><dt>Area</dt><dd>${esc(area)}</dd></div>` : ''}</dl></a>`;
   }).join('');
   const openList = () => { pl.classList.add('open'); pl.setAttribute('aria-hidden', 'false'); pl.scrollTop = 0; };
   const closeList = () => { pl.classList.remove('open'); pl.setAttribute('aria-hidden', 'true'); };
