@@ -274,6 +274,7 @@ html.motion .hero .art img{transition:transform .6s cubic-bezier(.2,.7,0,1)}
 .dv-sec h3 small{display:block;font-family:Inter,sans-serif;font-size:.85rem;font-weight:600;color:var(--accent);margin-bottom:.4rem;letter-spacing:.08em}
 .dv-sec p{font-size:clamp(1.05rem,1.5vw,1.3rem);line-height:1.6;color:var(--ink);margin-bottom:1rem}
 .dv-sec ul{font-size:1.02rem;line-height:1.7;color:var(--muted)}
+.dv-vid{margin:4vh 0 0}.dv-vid video{display:block;width:100%;height:auto;max-height:80vh;background:#0e0e0c}
 .dv-gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:4vh}
 .dv-gal figure{margin:0;overflow:hidden;border-radius:14px;background:var(--card);cursor:zoom-in;clip-path:inset(12% 0 0 0);opacity:.001;transform:translateY(40px);transition:clip-path 1.1s cubic-bezier(.77,0,.18,1),transform 1.1s cubic-bezier(.2,.7,0,1),opacity .6s}
 .dv-gal figure.seen{clip-path:inset(0 0 0 0);opacity:1;transform:none}
@@ -811,7 +812,8 @@ html.motion .hero .art img{transition:transform .6s cubic-bezier(.2,.7,0,1)}
           'An iconic, large-scale concept for Al Barakah Dates: a 60,000 m² warehouse and cold-storage facility in Al Ahsa, Saudi Arabia, with an office block and labour accommodation.',
           'The building is clad in dark profiled metal, with a lighter base and a branded entrance that marks the front of the site.',
           'The yard is landscaped and separated from the street by a low wall, with loading bays on the side for trucks.' ] },
-        { n: '02', h: 'Views', gallery: [
+        { n: '02', h: 'Film', video: { src: 'img/al-video.mp4' } },
+        { n: '03', h: 'Views', gallery: [
           { src: 'img/al-01.jpg', cap: 'Render 1', c: 'wide land' },
           { src: 'img/al-02.jpg', cap: 'Render 2', c: 'wide land' },
           { src: 'img/al-03.jpg', cap: 'Render 3', c: 'wide land' },
@@ -836,6 +838,7 @@ html.motion .hero .art img{transition:transform .6s cubic-bezier(.2,.7,0,1)}
       if (S.p) html += S.p.map(t => `<p class="rvd">${esc(t)}</p>`).join('');
       if (S.list) html += `<ul class="rvd">${S.list.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
       html += `</div></section>`;
+      if (S.video) html += `<div class="dv-vid"><video src="${S.video.src}" autoplay muted loop playsinline preload="metadata" aria-label="${esc(P.title)} film"></video></div>`;
       if (S.gallery) html += `<div class="dv-gal">${S.gallery.map((g, i) => `<figure class="${g.c || ''}" data-i="${i}"><img src="${g.src}" alt="${esc(g.cap || '')}" loading="lazy"></figure>`).join('')}</div>`;
     });
     html += `<div class="dv-next"><span style="color:var(--muted)">${esc(P.title)}</span><button type="button" data-close>← Back to portfolio</button></div></div>`;
