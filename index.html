@@ -249,6 +249,20 @@ html.motion .hero .art img{transition:transform .6s cubic-bezier(.2,.7,0,1)}
 
 <style id="detail-css">
 .openp{margin-top:.6rem}
+.plist{position:fixed;inset:0;z-index:35;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s linear .5s}
+.plist.open{opacity:1;visibility:visible;transition:opacity .5s ease}
+.plist-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 6vw;background:var(--bg);border-bottom:1px solid var(--line)}
+.plist-bar h2{margin:0;font-size:1.4rem}
+.plist-bar button{min-height:0;padding:.45rem .9rem;font-size:.9rem;border-radius:999px;background:transparent;border:1px solid var(--line);color:var(--ink);cursor:pointer}
+.plist-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:30px 28px;padding:36px 6vw 80px}
+.ptile{display:block;color:inherit;text-decoration:none;cursor:pointer}
+.ptile figure{margin:0;aspect-ratio:4/3;overflow:hidden;border-radius:14px;background:#e9e6e0}
+.ptile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s cubic-bezier(.2,.7,0,1)}
+.ptile:hover img{transform:scale(1.04)}
+.ptile h3{margin:14px 0 10px;font-size:1.15rem;line-height:1.25;min-height:2.5em}
+.ptile dl{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0;padding-top:10px;border-top:1px solid var(--line);font-size:.85rem}
+.ptile dt{font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.ptile dd{margin:2px 0 0;color:var(--ink)}
 .dv{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;clip-path:var(--from,inset(100% 0px 0px 0px round 0px));visibility:hidden;transition:clip-path .8s cubic-bezier(.32,.72,0,1),visibility 0s .8s}
 .dv.open{clip-path:inset(0px 0px 0px 0px round 0px);visibility:visible;transition:clip-path .8s cubic-bezier(.32,.72,0,1)}
 .dv-bar{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:14px 4vw;background:linear-gradient(to bottom,rgba(0,0,0,.55),transparent);color:#fff;pointer-events:none}
@@ -301,6 +315,7 @@ figure.cover video{width:100%;height:100%;object-fit:cover;display:block}
   <button class="skip" id="skip" type="button">SKIP</button>
 </div>
 <div class="cursor" id="cursor"></div>
+<section class="plist" id="plist" aria-hidden="true" aria-label="All projects"><div class="plist-bar"><h2>Projects</h2><button type="button" data-plist-close>← Back to portfolio</button></div><div class="plist-grid" id="plistGrid"></div></section>
 <article class="dv" id="dv" aria-hidden="true" tabindex="-1"></article>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Project images"><img alt=""><button type="button" class="x" aria-label="Close">✕</button><button type="button" class="p" aria-label="Previous image">←</button><button type="button" class="n" aria-label="Next image">→</button><div class="c"></div></div>
 
@@ -410,6 +425,7 @@ figure.cover video{width:100%;height:100%;object-fit:cover;display:block}
         <button data-side="-1" aria-label="Previous project">←</button>
         <button data-side="1" aria-label="Next project">→</button>
         <span class="counter">1 / 1</span>
+        <button type="button" data-plist-open style="margin-left:.6rem">All projects</button>
         <span class="more">Swipe or drag <b>→</b> to see other projects</span>
       </div>
     </div>
@@ -879,6 +895,7 @@ figure.cover video{width:100%;height:100%;object-fit:cover;display:block}
     }
   };
 
+  window.PROJECTS = PROJECTS;
   const dv = document.getElementById('dv');
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   let lastFocus = null, io = null;
@@ -965,5 +982,24 @@ figure.cover video{width:100%;height:100%;object-fit:cover;display:block}
 }
 </script>
 <script data-goatcounter="https://muhammedaflah.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script id="plist-js">
+(function(){
+  const pl = document.getElementById('plist'), grid = document.getElementById('plistGrid');
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  grid.innerHTML = Object.keys(PROJECTS).map(id => {
+    const P = PROJECTS[id], f = Object.fromEntries(P.facts), loc = f['Location'] || '';
+    return `<a class="ptile" href="#project-${id}" data-open="${id}"><figure><img src="${P.hero}" alt="" loading="lazy"></figure><h3>${esc(P.title)}</h3><dl><div><dt>Location</dt><dd>${esc(loc)}</dd></div><div><dt>Category</dt><dd>${esc(P.kind)}</dd></div></dl></a>`;
+  }).join('');
+  const openList = () => { pl.classList.add('open'); pl.setAttribute('aria-hidden', 'false'); pl.scrollTop = 0; };
+  const closeList = () => { pl.classList.remove('open'); pl.setAttribute('aria-hidden', 'true'); };
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-plist-open]')) { e.preventDefault(); openList(); }
+    else if (e.target.closest('[data-plist-close]')) { closeList(); }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && pl.classList.contains('open') && !document.getElementById('dv').classList.contains('open')) closeList();
+  });
+})();
+</script>
 </body>
 </html>
